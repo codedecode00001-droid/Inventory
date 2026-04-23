@@ -19,6 +19,7 @@ namespace pos.Core.Entities
         public string? category_name { get; set; }
         public string? product_name { get; set; }
         public int? stock { get; set; }
+        public int? qty { get; set; }
         public DateTime? date_expired { get; set; }
 
         public int? total_product { get; set; }

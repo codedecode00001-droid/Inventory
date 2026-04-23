@@ -80,9 +80,9 @@ namespace Point_of_Sale.Pages
         }
 
         // GET ONE Price and Stock
-        public JsonResult OnGetGetPriceStock(int prodId)
+        public JsonResult OnGetGetStock(int prodId)
         {
-            return new JsonResult(_repo.GetPriceStock(prodId));
+            return new JsonResult(_repo.GetStock(prodId));
         }
 
         //LIST

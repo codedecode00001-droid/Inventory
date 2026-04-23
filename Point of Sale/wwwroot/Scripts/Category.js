@@ -103,7 +103,7 @@ async function saveCategory() {
 
 
     await loadCategories();
-    resetForm();
+    resetCategoryForm();
 }
 
 // --------------------------------------

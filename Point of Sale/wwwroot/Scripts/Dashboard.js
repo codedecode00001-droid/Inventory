@@ -1,7 +1,7 @@
 ﻿function init() {
     loadSales();
     loadStock();
-    loadExpired();
+    /*  loadExpired();*/
     dashboardData();
 }
 
@@ -17,15 +17,15 @@ async function loadSales() {
         <tr>
             <td>${s.order_id}</td>
             <td>${new Date(s.datetime).toLocaleString('en-US', {
-                year: 'numeric',
-                month: '2-digit',
-                day: '2-digit',
-                hour: '2-digit',
-                minute: '2-digit',
-                hour12: true
-            }) }</td>
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true
+        })}</td>
             <td>${s.users}</td>
-            <td style="text-align: right;">${s.total_amount}</td>
+            <td style="text-align: right;">${s.qty}</td>
         </tr>
         `;
     });
@@ -59,27 +59,27 @@ async function loadStock() {
     });
 }
 
-async function loadExpired() {
-    const res = await fetch('/Dashboard?handler=ListExpired');
-    const listexpired = await res.json();
+//async function loadExpired() {
+//    const res = await fetch('/Dashboard?handler=ListExpired');
+//    const listexpired = await res.json();
 
-    let html = "";
-    listexpired.forEach(c => {
-        html += `
-        <tr>
-            <td>${c.category_name}</td>
-            <td>${c.product_name}</td>
-            <td>${new Date(c.date_expired).toLocaleDateString('en-US')}</td>
-        </tr>
-        `;
-    });
-    document.getElementById("listofExpiredTable").innerHTML = html;
+//    let html = "";
+//    listexpired.forEach(c => {
+//        html += `
+//        <tr>
+//            <td>${c.category_name}</td>
+//            <td>${c.product_name}</td>
+//            <td>${new Date(c.date_expired).toLocaleDateString('en-US')}</td>
+//        </tr>
+//        `;
+//    });
+//    document.getElementById("listofExpiredTable").innerHTML = html;
 
-    // Initialize AFTER data is added
-    new DataTable('#example2', {
-        responsive: true
-    });
-}
+//    // Initialize AFTER data is added
+//    new DataTable('#example2', {
+//        responsive: true
+//    });
+//}
 
 async function dashboardData() {
     const res = await fetch(`/Dashboard?handler=Details`);

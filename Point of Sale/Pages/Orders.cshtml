@@ -19,7 +19,7 @@
             <div class="card-header">
                 <div class="card-title">Orders Forms</div>
 
-               <!--begin::Button for Scan QR Code-->
+                <!--begin::Button for Scan QR Code-->
                 <div class="d-flex">
                     <button class="btn btn-primary ms-auto" onclick="openScanner()">
                         <i class="fa-solid fa-qrcode"></i> Scan QR
@@ -57,33 +57,33 @@
             </div>
             <!--End::Modal for open Scan QR Code-->
 
-            <form id="orderForm" class="needs-validation" novalidate>  
-            <div class="card-body">
-                <!--begin::Row-->
-                <div class="row g-3">
+            <form id="orderForm" class="needs-validation" novalidate>
+                <div class="card-body">
+                    <!--begin::Row-->
+                    <div class="row g-3">
 
-                    <!--begin::Col-->
-                    <div class="col-md-6">
-                        <input type="hidden" id="oid" value="0">
-                        <label for="validationCustom04" class="form-label">Category</label>
-                        <select class="col-sm-11 form-select" id="categoryDropdownOrder" required></select>
+                        <!--begin::Col-->
+                        <div class="col-md-6">
+                            <input type="hidden" id="oid" value="0">
+                            <label for="validationCustom04" class="form-label">Category</label>
+                            <select class="col-sm-11 form-select" id="categoryDropdownOrder" required></select>
                             <div class="invalid-feedback">
                                 Category is required.
                             </div>
-                    </div>
-                    <!--end::Col-->
-                    <!--begin::Col-->
-                    <div class="col-md-6">
-                        <label for="validationCustom04" class="form-label">Product</label>
-                        <select class="col-sm-11 form-select" id="productDropdownOrder" required></select>
+                        </div>
+                        <!--end::Col-->
+                        <!--begin::Col-->
+                        <div class="col-md-6">
+                            <label for="validationCustom04" class="form-label">Product</label>
+                            <select class="col-sm-11 form-select" id="productDropdownOrder" required></select>
                             <div class="invalid-feedback">
                                 Product is required.
                             </div>
-                    </div>
-                    <!--end::Col-->
-                    <!--begin::Col-->
-                    <div class="col-md-6">
-                        <label for="validationCustom03" class="form-label">Quantity</label>
+                        </div>
+                        <!--end::Col-->
+                        <!--begin::Col-->
+                        <div class="col-md-6">
+                            <label for="validationCustom03" class="form-label">Quantity</label>
                             <input type="number"
                                    class="form-control text-end"
                                    id="qty"
@@ -92,43 +92,31 @@
                             <div class="invalid-feedback">
                                 Please enter a valid quantity.
                             </div>
-                    </div>
-                    <!--end::Col-->
-                    <!--begin::Col-->
-                    <div class="col-md-6">
-                        <label for="validationCustom03" class="form-label">Stock</label>
-                        <input type="text"
-                               class="form-control"
-                               style="text-align:right;"
-                               id="stock"
-                               readonly
-                               required />
-                    </div>
-                    <!--end::Col-->
-                    <!--begin::Col-->
-                    <div class="col-md-6">
-                        <label for="validationCustom03" class="form-label">Price</label>
-                        <input type="text"
-                               class="form-control"
-                               style="text-align:right;"
-                               id="price"
-                               readonly
-                               required />
-                    </div>
-                    <!--end::Col-->
-                    <!--begin::Col-->
-                    <div class="col-md-6">
-                        <label for="validationCustom04" class="form-label">Units</label>
-                        <select class="col-sm-11 form-select" id="unitsDropdown" required></select>
+                        </div>
+                        <!--end::Col-->
+                        <!--begin::Col-->
+                        <div class="col-md-6">
+                            <label for="validationCustom03" class="form-label">Stock</label>
+                            <input type="text"
+                                   class="form-control"
+                                   style="text-align:right;"
+                                   id="stock"
+                                   readonly
+                                   required />
+                        </div>
+                        <!--end::Col-->
+                        <!--begin::Col-->
+                        <div class="col-md-6">
+                            <label for="validationCustom04" class="form-label">Units</label>
+                            <select class="col-sm-11 form-select" id="unitsDropdown" required></select>
                             <div class="invalid-feedback">
                                 Units is required.
                             </div>
-                    </div>
-                    <!--end::Col-->
-
-                    <!--begin::Col-->
-                    <div class="col-md-6">
-                        <label for="validationCustom03" class="form-label">Description</label>
+                        </div>
+                        <!--end::Col-->
+                        <!--begin::Col-->
+                        <div class="col-md-6">
+                            <label for="validationCustom03" class="form-label">Description</label>
                             <input type="text"
                                    class="form-control"
                                    id="description"
@@ -136,24 +124,11 @@
                             <div class="invalid-feedback">
                                 Description is required.
                             </div>
+                        </div>
+                        <!--end::Col-->
+
                     </div>
-                    <!--end::Col-->
-
-
-                    <!--begin::Col-->
-                    <div class="col-md-6">
-                        <label for="validationCustom03" class="form-label">Total Price</label>
-                        <input type="text"
-                               class="form-control"
-                               style="text-align:right;"
-                               id="totalPrice"
-                               readonly
-                               required />
-                    </div>
-                    <!--end::Col-->
-                </div>
-                <!--end::Row-->
-
+                    <!--end::Row-->
                     <!--begin::Alert Message-->
                     <div id="msg"
                          class="alert alert-dismissible fade show d-none mt-3"
@@ -164,10 +139,8 @@
                                 onclick="hideMessage()"></button>
                     </div>
                     <!--end::Message-->
-            </div>
-            <!--end::Body for Beverage/Inumin-->
-
-
+                </div>
+                <!--end::Body for Beverage/Inumin-->
                 <!--begin::Footer-->
                 <div class="card-footer">
                     <button type="submit" class="btn btn-primary float-end" id="btnAddCart">Add Order</button>
@@ -175,7 +148,7 @@
                 <!--end::Footer-->
             </form>
 
-         
+
 
             <!--begin::JavaScript-->
             <script>
@@ -224,11 +197,9 @@
                         <thead>
                             <tr>
                                 <th>Product Name</th>
-                                <th>Price</th>
                                 <th>Qty</th>
                                 <th>Description</th>
                                 <th>Units</th>
-                                <th>Total Price</th>
                                 <th style="text-align:center">Actions</th>
                             </tr>
                         </thead>
@@ -243,8 +214,8 @@
                 <button type="submit" class="btn btn-primary float-end" id="btnProceed" onclick="saveOrder() ">Proceed Checkout</button>
             </div>
             <!--end::Footer-->
-        </div>     
+        </div>
     </div>
 </div>
- 
+
 <script src="~/scripts/order.js"></script>

@@ -54,7 +54,7 @@ namespace pos.Infrastructure.Repositories
         }
 
         // GET Price and Stock
-        public Products GetPriceStock(int id)
+        public Products GetStock(int id)
         {
             SqlParameter[] parameters = {
                 new SqlParameter("@pProdId", id)
@@ -73,7 +73,6 @@ namespace pos.Infrastructure.Repositories
 
             return new Products
             {
-                price = Convert.ToInt32(row["price"]),
                 stock = Convert.ToInt32(row["stock"])
             };
         }
@@ -126,12 +125,10 @@ namespace pos.Infrastructure.Repositories
                 id = Convert.ToInt32(row["id"]),
                 prod_id = Convert.ToInt32(row["prod_id"]),
                 cat_id = Convert.ToInt32(row["cat_id"]),
-                price = Convert.ToInt32(row["price"]),
                 qty = Convert.ToInt32(row["qty"]),
                 stock = Convert.ToInt32(row["stock"]),
                 units = Convert.ToInt32(row["units"]),
-                description = row["description"].ToString(),
-                total_price = Convert.ToInt32(row["total_price"]) 
+                description = row["description"].ToString()
             };
         }
 
@@ -157,7 +154,6 @@ namespace pos.Infrastructure.Repositories
             {
                 prod_id = Convert.ToInt32(row["prod_id"]),
                 cat_id = Convert.ToInt32(row["cat_id"]),
-                price = Convert.ToInt32(row["price"]),
                 stock = Convert.ToInt32(row["stock"]),
                 description = row["description"].ToString(),
             };
@@ -174,7 +170,6 @@ namespace pos.Infrastructure.Repositories
                     new SqlParameter("@pId", order.id),
                     new SqlParameter("@pProdId", order.prod_id),
                     new SqlParameter("@pCatId", order.cat_id),
-                    new SqlParameter("@pPrice", order.price),
                     new SqlParameter("@pQty", order.qty),
                     new SqlParameter("@pUnits", order.units),
                     new SqlParameter("@pDescription", order.description),

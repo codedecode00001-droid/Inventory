@@ -29,9 +29,9 @@ document.addEventListener("DOMContentLoaded", function () {
         .getElementById("productDropdownOrder")
         .addEventListener("change", loadPriceStock);
 
-    document
-        .getElementById("qty")
-        .addEventListener("input", loadTotalPrice);
+    //document
+    //    .getElementById("qty")
+    //    .addEventListener("input", loadTotalPrice);
 });
 
 function loadCategoryOrder() {
@@ -103,39 +103,38 @@ function bindUnitsDropdown(units) {
 
 async function loadPriceStock() {
     const prodValue = document.getElementById("productDropdownOrder").value;
-    const res = await fetch(`/Orders?handler=GetPriceStock&prodId=${encodeURIComponent(prodValue)}`);
+    const res = await fetch(`/Orders?handler=GetStock&prodId=${encodeURIComponent(prodValue)}`);
     const o = await res.json();
 
-    document.getElementById("price").value = o.price;
     document.getElementById("stock").value = o.stock;
 }
 
-async function loadTotalPrice() {
-    const price = parseFloat(document.getElementById("price").value) || 0;
-    const qtyInput = document.getElementById("qty");
-    const qty = parseInt(qtyInput.value) || 0;
-    const stock = parseInt(document.getElementById("stock").value) || 0;
-    const editId = parseInt(document.getElementById("oid").value) || 0;
+//async function loadTotalPrice() {
+//    const price = parseFloat(document.getElementById("price").value) || 0;
+//    const qtyInput = document.getElementById("qty");
+//    const qty = parseInt(qtyInput.value) || 0;
+//    const stock = parseInt(document.getElementById("stock").value) || 0;
+//    const editId = parseInt(document.getElementById("oid").value) || 0;
 
-    if (qty <= 0) {
-        qtyInput.setCustomValidity("Quantity must be at least 1");
-        return;
-    }
+//    if (qty <= 0) {
+//        qtyInput.setCustomValidity("Quantity must be at least 1");
+//        return;
+//    }
 
-    if (editId === 0 && qty > stock) {
-        qtyInput.setCustomValidity("Quantity exceeds stock");
-        showMessage("The stock does not match the quantity!", "danger");
-        document.getElementById("totalPrice").value = "";
-        return;
-    }
+//    if (editId === 0 && qty > stock) {
+//        qtyInput.setCustomValidity("Quantity exceeds stock");
+//        showMessage("The stock does not match the quantity!", "danger");
+//        document.getElementById("totalPrice").value = "";
+//        return;
+//    }
 
-    // VALID
-    qtyInput.setCustomValidity("");
-    document.getElementById("msg").innerText = "";
+//    // VALID
+//    qtyInput.setCustomValidity("");
+//    document.getElementById("msg").innerText = "";
 
-    const total = price * qty;
-    document.getElementById("totalPrice").value = total.toFixed(2);
-}
+//    const total = price * qty;
+//    document.getElementById("totalPrice").value = total.toFixed(2);
+//}
 
 let dataTable;
 
@@ -161,11 +160,9 @@ async function loadOrders() {
           data-qty="${o.qty}"
         >
             <td>${o.product_name}</td>
-            <td>${o.price}</td>
             <td>${o.qty}</td>
             <td>${o.description}</td>
             <td>${o.unit_name}</td>
-            <td>${o.total_price}</td>
             <td style="text-align:center">
                 <button class="btn btn-warning btn-sm" onclick="editOrder(${o.id})">
                     <i class="fa-solid fa-pencil"></i>
@@ -195,21 +192,17 @@ async function saveTempOrder() {
     const catValue = document.getElementById("categoryDropdownOrder").value;
     const prodValue = document.getElementById("productDropdownOrder").value;
     const units = document.getElementById("unitsDropdown").value;
-    const priceValue = document.getElementById("price").value;
     const qty = document.getElementById("qty").value;
     const stock = document.getElementById("stock").value;
-    const total_price = document.getElementById("totalPrice").value;
 
     const data = {
         id: parseInt(document.getElementById("oid").value),
         cat_id: catValue === "" ? null : parseInt(catValue),
         prod_id: prodValue === "" ? null : parseInt(prodValue),
-        price: priceValue === "" ? null : parseInt(priceValue),
         qty: qty === "" ? null : parseInt(qty),
         stock: stock === "" ? null : parseInt(stock),
         units: units === "" ? null : parseInt(units),
-        description: document.getElementById("description").value,
-        total_price: total_price === "" ? null : parseInt(total_price)
+        description: document.getElementById("description").value
     };
 
     console.log(data);
@@ -227,7 +220,7 @@ async function saveTempOrder() {
     const result = await res.json();
 
     showMessage(result.message, "success");
- 
+
     loadOrders();
     resetFormOrder();
 }
@@ -256,7 +249,7 @@ async function saveOrder() {
         const result = await res.json();
 
         showMessage(result.message, "success");
-        
+
         if (result.success) {
             await loadOrders();
         }
@@ -296,13 +289,11 @@ async function editOrder(id) {
 
     setTimeout(function () {
         document.getElementById("productDropdownOrder").value = p.prod_id;
-        document.getElementById("price").value = p.price;
         document.getElementById("qty").value = p.qty;
         document.getElementById("stock").value = p.stock;
         document.getElementById("unitsDropdown").value = p.units;
         document.getElementById("description").value = p.description;
-        document.getElementById("totalPrice").value = p.total_price;
-    }, 1000); 
+    }, 1000);
 }
 
 
@@ -443,10 +434,9 @@ async function fillOrderForm(prodId) {
 
         setTimeout(function () {
             document.getElementById("productDropdownOrder").value = p.prod_id;
-            document.getElementById("price").value = p.price;
             document.getElementById("stock").value = p.stock;
             document.getElementById("description").value = p.description;
-        }, 1000); 
+        }, 1000);
 
         playBeep();
 
@@ -472,7 +462,6 @@ qrModal.addEventListener('hidden.bs.modal', async function () {
             console.log("Scanner already stopped");
         }
     }
-
 });
 
 // --------------------------------------
@@ -527,7 +516,5 @@ function resetFormOrder() {
     form.classList.remove("was-validated");
 
     document.getElementById("oid").value = 0;
-    document.getElementById("price").value = "";
-    document.getElementById("stock").value = "";
-    document.getElementById("totalPrice").value = "";
+    document.getElementById("stock").value = ""; 
 }

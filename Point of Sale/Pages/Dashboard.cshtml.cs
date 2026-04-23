@@ -46,10 +46,10 @@ namespace Point_of_Sale.Pages
         }
 
         //LIST
-        public JsonResult OnGetListExpired()
-        {
-            return new JsonResult(_repo.GetExpiredList());
-        }
+        //public JsonResult OnGetListExpired()
+        //{
+        //    return new JsonResult(_repo.GetExpiredList());
+        //}
 
         //Get Details
         public JsonResult OnGetDetails()

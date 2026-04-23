@@ -62,9 +62,7 @@ namespace pos.Infrastructure.Repositories
                 prod_id = Convert.ToInt32(row["prod_id"]),
                 cat_id = Convert.ToInt32(row["cat_id"]),
                 product_name = row["product_name"].ToString(),
-                price = Convert.ToInt32(row["price"]),
                 stock = Convert.ToInt32(row["stock"]),
-                date_expired = row["date_expired"].ToString(),
                 status = row["status"].ToString(),
                 description = row["description"].ToString()
             };
@@ -77,9 +75,7 @@ namespace pos.Infrastructure.Repositories
                     new SqlParameter("@pProdId", prod.prod_id),
                     new SqlParameter("@pCatId", prod.cat_id),
                     new SqlParameter("@pProductName", prod.product_name),
-                    new SqlParameter("@pPrice", prod.price),
                     new SqlParameter("@pStock", prod.stock),
-                    new SqlParameter("@pDateExpired", prod.date_expired),
                     new SqlParameter("@pStatus", prod.status),
                     new SqlParameter("@pDescription", prod.description),
                     new SqlParameter("@pActions", Actions),

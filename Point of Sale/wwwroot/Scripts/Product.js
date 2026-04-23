@@ -25,7 +25,7 @@ function loadCategory() {
     fetch('/Product?handler=Category')
         .then(response => response.json())
         .then(data => {
-           // console.log(data); // [{id:1, name:"A"}, ...]
+            // console.log(data); // [{id:1, name:"A"}, ...]
             bindCategoryDropdown(data);
         })
         .catch(error => console.error('Error:', error));
@@ -71,11 +71,7 @@ async function loadProducts() {
         dataTable.row.add([
             p.category_name ?? "",
             p.product_name ?? "",
-            p.price ?? 0,
             p.stock ?? 0,
-            p.date_expired
-                ? new Date(p.date_expired).toLocaleDateString('en-US')
-                : "",
             p.status ?? "",
             p.description ?? "",
             p.date_created ?? "",
@@ -104,21 +100,18 @@ async function saveProduct() {
     //console.log(selected.value);
 
     const catValue = document.getElementById("categoryDropdown").value;
-    const priceValue = document.getElementById("price").value;
     const stockValue = document.getElementById("stock").value;
 
     const data = {
         prod_id: parseInt(document.getElementById("prodId").value),
         cat_id: catValue === "" ? null : parseInt(catValue),
         product_name: document.getElementById("product").value,
-        price: priceValue === "" ? null : parseInt(priceValue),
         stock: stockValue === "" ? null : parseInt(stockValue),
-        date_expired: document.getElementById("expiredDate").value,
         status: selected ? selected.value : null,
         description: document.getElementById("description").value
     };
 
-    console.log(data); 
+    console.log(data);
 
     const isInsert = data.prod_id === 0;
 
@@ -139,32 +132,20 @@ async function saveProduct() {
 
     showMessage(result.message ?? "Saved successfully", "success");
 
-    // ✅ Generate QR after save
-    if (isInsert && result.prod_id) {
-        generateAndPrintQR({ ...data, prod_id: result.prod_id });
-    }else if (!isInsert && result.prod_id) {
-        // Ask user before generating QR on edit
-        const confirmed = await askGenerateQR({ ...data, prod_id: result.prod_id });
-        if (confirmed) {
-            generateAndPrintQR({ ...data, prod_id: result.prod_id });
-        }
-    }
+    //// ✅ Generate QR after save
+    //if (isInsert && result.prod_id) {
+    //    generateAndPrintQR({ ...data, prod_id: result.prod_id });
+    //}else if (!isInsert && result.prod_id) {
+    //    // Ask user before generating QR on edit
+    //    const confirmed = await askGenerateQR({ ...data, prod_id: result.prod_id });
+    //    if (confirmed) {
+    //        generateAndPrintQR({ ...data, prod_id: result.prod_id });
+    //    }
+    //}
 
     await loadProducts();
     resetProductForm();
 }
-
-
-// --------------------------------------
-// Generate QR Code
-// --------------------------------------
-async function qrProduct(prod_id) {
-    const res = await fetch(`/Product?handler=Get&prodId=${prod_id}`);
-    const qrProduct = await res.json();
-
-    generateAndPrintQR({ ...qrProduct });
-}
-
 
 // Function to ask confirmation using Bootstrap modal
 function askGenerateQR(product) {
@@ -192,10 +173,42 @@ function askGenerateQR(product) {
     });
 }
 
+
+let selectedProductId = null;
+
+// --------------------------------------
+// Generate QR Code
+// --------------------------------------
+async function qrProduct(prod_id) {
+    //const res = await fetch(`/Product?handler=Get&prodId=${prod_id}`);
+    //const qrProduct = await res.json();
+
+    //generateAndPrintQR({ ...qrProduct });
+    selectedProductId = prod_id;
+
+    const modal = new bootstrap.Modal(document.getElementById('qrQtyModal'));
+    modal.show();
+}
+
+// --------------------------------------
+// Confirmation for how many QR Code create
+// --------------------------------------
+async function confirmQRPrint() {
+
+    const qty = document.getElementById("qrQty").value;
+
+    const res = await fetch(`/Product?handler=Get&prodId=${selectedProductId}`);
+    const qrProduct = await res.json();
+
+    generateAndPrintQR(qrProduct, qty);
+
+    bootstrap.Modal.getInstance(document.getElementById('qrQtyModal')).hide();
+}
+
 // --------------------------------------
 // LOAD QR CODE
 // --------------------------------------
-function generateAndPrintQR(product) {
+function generateAndPrintQR(product, qty) {
     const qrDiv = document.getElementById("qrcode");
     qrDiv.innerHTML = "";
 
@@ -203,8 +216,8 @@ function generateAndPrintQR(product) {
 
     new QRCode(qrDiv, {
         text: qrData,
-        width: 150,
-        height: 150
+        width: 80,
+        height: 80
     });
 
     setTimeout(() => {
@@ -218,76 +231,89 @@ function generateAndPrintQR(product) {
             return;
         }
 
+        // [Optional]
+        /* <div class="qrCode">${product.prod_id}</div>*/
+        //.qrCode{
+        //    font - size: 11px;
+        //    letter - spacing: 2px;
+        //}
+
+        let labels = "";
+
+        for (let i = 0; i < qty; i++) {
+            labels += `
+                <div class="label">
+                    <div class="product-name">${product.product_name}</div>
+                    <img src="${qrImage}" />
+                    <div class="price">₱ ${product.price ?? ""}</div>
+                </div>
+            `;
+        }
+
         const printWindow = window.open("", "_blank");
 
         printWindow.document.write(`
             <html>
             <head>
-                <title>Print Label</title>
-                <style>
-                    @media print {
-                        @page {
-                            size: 58mm auto;
-                            margin: 0;
-                        }
-                        body {
-                            margin: 0;
-                        }
-                    }
+            <title>Print QR Code</title>
 
-                    body {
-                        width: 48mm;
-                        font-family: Arial, sans-serif;
-                        text-align: center;
-                        margin: 0 auto;
-                        padding: 5px;
+            <style>
+               @media print {
+                    @page {
+                        size: A4;
+                        margin: 10mm;
                     }
+                }
 
-                    .product-name {
-                        font-size: 12px;
-                        font-weight: bold;
-                        margin-bottom: 4px;
-                        word-wrap: break-word;
-                    }
+                body{
+                    font-family: Arial;
+                }
 
-                    .price {
-                        font-size: 11px;
-                        margin-top: 4px;
-                    }
+                .container{
+                    display:grid;
+                    grid-template-columns: repeat(5, 1fr); /* 5 stickers per row */
+                    gap:10px;
+                }
 
-                    img {
-                        width: 120px;
-                        height: 120px;
-                    }
+                .label{
+                    border:1px dashed #ccc;
+                    padding:5px;
+                    text-align:center;
+                    break-inside: avoid;
+                }
 
-                    .id {
-                        font-size: 10px;
-                        margin-top: 3px;
-                    }
-                </style>
+                .product-name{
+                    font-size:10px;
+                    font-weight:bold;
+                }
+
+                img{
+                    width:70px;
+                    height:70px;
+                }
+
+                .price{
+                    font-size:10px;
+                } 
+            </style>
+
             </head>
+
             <body>
-                <div class="product-name">
-                    ${product.product_name}
-                </div>
 
-                <img src="${qrImage}" />
+            <div class="container">
+                ${labels}
+            </div>
 
-                <div class="id">
-                    ID: ${product.prod_id}
-                </div>
-
-                <div class="price">
-                    ₱${product.price ?? ""}
-                </div>
             </body>
             </html>
         `);
 
-        printWindow.document.close();
-        printWindow.focus();
-        printWindow.print();
-        printWindow.close();
+        printWindow.onload = function () {
+            printWindow.focus();
+            printWindow.print();
+            printWindow.close();
+        };
 
     }, 300);
 }
@@ -314,9 +340,7 @@ async function editProduct(prod_id) {
     document.getElementById("prodId").value = p.prod_id;
     document.getElementById("categoryDropdown").value = p.cat_id;
     document.getElementById("product").value = p.product_name;
-    document.getElementById("price").value = p.price;
     document.getElementById("stock").value = p.stock;
-    document.getElementById("expiredDate").value = formatForDateInput(p.date_expired);
     document.getElementById("description").value = p.description;
 
     // Check status based on selected data
@@ -368,7 +392,6 @@ async function deleteProduct(prod_id) {
         loadProducts();
     });
 }
-
 
 // --------------------------------------
 // RESET FORM

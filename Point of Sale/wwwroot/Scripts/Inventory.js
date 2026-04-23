@@ -134,9 +134,7 @@ function renderInventoryTable(list) {
         inventoryTable.row.add([
             o.category_name,
             o.product_name,
-            o.price,
             o.stock,
-            new Date(o.date_expired).toLocaleString('en-US'),
             o.status,
             o.description
         ]);
@@ -148,9 +146,7 @@ function renderInventoryTable(list) {
 function exportInventoryToExcel(list) {
     const data = list.map(o => ({
         "Product Name": o.product_name,
-        "Price": o.price,
         "Stock": o.stock,
-        "Date Expired": new Date(o.date_expired).toLocaleDateString('en-US')
     }));
 
     const worksheet = XLSX.utils.json_to_sheet(data);

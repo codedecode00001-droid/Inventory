@@ -17,7 +17,7 @@
             <i class="fa-solid fa-diagram-project small-box-icon" fill="currentColor"
                viewBox="0 0 24 24"
                aria-hidden="true">
-           </i>      
+            </i>
         </div>
         <!--end::Small Box Widget 1-->
     </div>
@@ -42,7 +42,7 @@
         <div class="small-box text-bg-warning">
             <div class="inner">
                 <h3 id="no_sales"></h3>
-                <p>TODAY'S SALES</p>
+                <p>TODAY'S PROCESS INV.</p>
             </div>
             <i class="fa-solid fa-receipt small-box-icon" fill="currentColor"
                viewBox="0 0 24 24"
@@ -56,7 +56,7 @@
         <div class="small-box text-bg-danger">
             <div class="inner">
                 <h3 id="totalrevenue"></h3>
-                <p>NET REVENUE TODAY</p>
+                <p>TODAY</p>
             </div>
             <i class="fa-regular fa-money-bill-1 small-box-icon" fill="currentColor"
                viewBox="0 0 24 24"
@@ -67,22 +67,21 @@
     <!--end::Col-->
 </div>
 <!--end::Row-->
-
 <!--begin::Row-->
 <div class="row">
     <!-- Start col -->
     <div class="col-lg-7">
         <div class="card mb-4">
-            <div class="card-header"><h3 class="card-title">Recent Sales</h3></div>
+            <div class="card-header"><h3 class="card-title">Recent Process Inventory</h3></div>
             <div class="card-body">
                 <div>
                     <table id="example" class="table table-striped nowrap">
                         <thead>
                             <tr>
-                                <th>Transaction/Order No.</th>
+                                <th>Transaction No.</th>
                                 <th>Date & Time</th>
                                 <th>Users</th>
-                                <th>Total Amount</th>
+                                <th>Qty</th>
                             </tr>
                         </thead>
                         <tbody id="listofSalesTable"></tbody>
@@ -90,26 +89,15 @@
                 </div>
             </div>
         </div>
-        <!-- /.card -->   
+        <!-- /.card -->
     </div>
     <!-- /.Start col -->
-
     <!-- Start col -->
     <div class="col-lg-5">
         <div class="card mb-4">
             <div class="card-header"><h3 class="card-title">List/Low Stocks</h3></div>
             <div class="card-body">
                 <div>
-                    @* <table id="example1" class="table table-striped nowrap">
-                        <thead>
-                            <tr>
-                                <th>Category Name</th>
-                                <th>Product Name</th>
-                                <th>No. Stocks</th>                       
-                            </tr>
-                        </thead>
-                        <tbody id="listofStocksTable"></tbody>
-                    </table> *@
                     <table id="example1" class="table table-striped nowrap">
                         <thead>
                             <tr>
@@ -125,7 +113,7 @@
             </div>
         </div>
 
-        <div class="card mb-4">
+        @*  <div class="card mb-4">
             <div class="card-header"><h3 class="card-title">Expiring Soons</h3></div>
             <div class="card-body">
                 <div >
@@ -141,7 +129,7 @@
                     </table>
                 </div>
             </div>
-        </div>
+        </div> *@
     </div>
     <!-- /.Start col -->
 </div>
